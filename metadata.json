@@ -1,0 +1,8 @@
+{
+  "name": "VeloVista - Premium Cycling Store",
+  "description": "A modern, minimalist e-commerce experience for high-end bicycles and accessories, powered by Gemini AI for virtualization, support, and visual analysis.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
