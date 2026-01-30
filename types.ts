@@ -34,3 +34,15 @@ export interface AiResponse {
     text?: string;
     image?: string;
 }
+
+export interface BikeConfig {
+  type: 'Road' | 'MTB' | 'Urban';
+  color: string;
+  wheels: string;
+  drivetrain: string;
+  accessories: string[];
+}
+
+export interface RecommendedProduct extends Product {
+  matchReason: string;
+}

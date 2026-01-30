@@ -5,16 +5,22 @@ import { VirtualMechanic } from './components/VirtualMechanic';
 import { DreamBikeGenerator } from './components/DreamBikeGenerator';
 import { PartFinder } from './components/PartFinder';
 import { CustomizerModal } from './components/CustomizerModal';
+import { Recommendations } from './components/Recommendations';
+import { BikeConfigurator } from './components/BikeConfigurator';
+import { Product } from './types';
 
 const App = () => {
   const [isCustomizerOpen, setCustomizerOpen] = useState(false);
   const [selectedProductImage, setSelectedProductImage] = useState("https://picsum.photos/800/600");
 
-  const products = [
-    { id: 1, name: "Aero Swift X1", price: 2499, rating: 4.9, image: "https://picsum.photos/seed/bike1/600/400" },
-    { id: 2, name: "Mountain King", price: 3200, rating: 5.0, image: "https://picsum.photos/seed/bike2/600/400" },
-    { id: 3, name: "Urban Commuter", price: 850, rating: 4.7, image: "https://picsum.photos/seed/bike3/600/400" },
-    { id: 4, name: "Carbon Fork Gen2", price: 350, rating: 4.8, image: "https://picsum.photos/seed/part1/600/400" },
+  // Moved products to top level for sharing with Recommendations
+  const products: Product[] = [
+    { id: 1, name: "Aero Swift X1", category: 'Bikes', price: 2499, rating: 4.9, image: "https://picsum.photos/seed/bike1/600/400", description: "Top tier road bike." },
+    { id: 2, name: "Mountain King", category: 'Bikes', price: 3200, rating: 5.0, image: "https://picsum.photos/seed/bike2/600/400", description: "Rugged MTB." },
+    { id: 3, name: "Urban Commuter", category: 'Bikes', price: 850, rating: 4.7, image: "https://picsum.photos/seed/bike3/600/400", description: "City slicker." },
+    { id: 4, name: "Carbon Fork Gen2", category: 'Parts', price: 350, rating: 4.8, image: "https://picsum.photos/seed/part1/600/400", description: "Lightweight fork." },
+    { id: 5, name: "Gravel Grinder Pro", category: 'Bikes', price: 1800, rating: 4.6, image: "https://picsum.photos/seed/bike4/600/400", description: "All terrain beast." },
+    { id: 6, name: "Aero Helmet", category: 'Accessories', price: 150, rating: 4.9, image: "https://picsum.photos/seed/acc1/600/400", description: "Safety first." },
   ];
 
   const categories = [
@@ -84,8 +90,15 @@ const App = () => {
         </div>
       </section>
 
+      {/* AI Recommendations Section (New) */}
+      <Recommendations products={products} />
+
+      {/* Bike Configurator Section (New) */}
+      <BikeConfigurator />
+
       {/* 3. Categories */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl font-display font-bold mb-8">Shop by Category</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((cat) => (
             <div key={cat.name} className="group relative h-96 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
@@ -114,7 +127,7 @@ const App = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.map((product) => (
+            {products.slice(0, 4).map((product) => (
               <div key={product.id} className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all duration-300">
                 <div className="relative aspect-[4/3] overflow-hidden bg-gray-50">
                   <img src={product.image} alt={product.name} className="w-full h-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-105" />
